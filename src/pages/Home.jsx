@@ -1,12 +1,15 @@
 import ProductCard from "../components/ProductCard";
 import { getProducts } from "../data/products";
+import { useAuth } from "../context/AuthContext";
 
 export default function Home() {
+  const { user } = useAuth();  
   const products = getProducts();
   return (
     <div className="page">
       <div className="home-hero">
         <h1 className="home-title">Welcome to ShopHub</h1>
+        {user && <p className="home-subtitle">Hello, {user.email}!</p>}
         <p className="home-subtitle">
           Discover amazing products at great prices
         </p>
