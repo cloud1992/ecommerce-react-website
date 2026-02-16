@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../context/AuthContext";
-// import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export default function Auth() {
   const [mode, setMode] = useState("signup");
   const [error, setError] = useState(null);
 
-  // const navigate = useNavigate();
+  const navigate = useNavigate();
 
   const { signUp, login } = useAuth();
 
@@ -27,7 +27,7 @@ export default function Auth() {
     }
 
     if (result.success) {
-      // navigate("/");
+      navigate("/");
     } else {
       setError(result.error);
     }
